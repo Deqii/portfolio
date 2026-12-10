@@ -21,9 +21,13 @@ export interface ProjectTech {
   icon?: React.ComponentType<{ size?: number; color?: string }>;
 }
 
+export type ProjectCategory = "fullstack" | "frontend" | "ml";
+
 export interface Project {
   name: string;
   description: { en: string; id: string };
+  summary: { en: string; id: string };
+  category: ProjectCategory;
   tech: ProjectTech[];
   image: string;
   sourceUrl: string | null;
@@ -39,6 +43,11 @@ export const PROJECTS: Project[] = [
       en: "Gamified habit tracker with daily quests across five stats, XP, ranks from E to S, streaks, and a rewards wallet. Data stays in localStorage with JSON import and export. The rules engine is framework-free TypeScript with unit tests.",
       id: "Pelacak kebiasaan bergaya game dengan quest harian untuk lima stat, XP, peringkat E sampai S, streak, dan dompet hadiah. Data tersimpan di localStorage dengan impor dan ekspor JSON. Rules engine ditulis sebagai TypeScript tanpa framework dan diuji dengan unit test.",
     },
+    summary: {
+      en: "Habit quests, XP and ranks from E to S.",
+      id: "Quest kebiasaan, XP dan peringkat E sampai S.",
+    },
+    category: "frontend",
     tech: [
       { name: "Svelte", icon: SiSvelte },
       { name: "TypeScript", icon: SiTypescript },
@@ -57,6 +66,11 @@ export const PROJECTS: Project[] = [
       en: "Full-stack job application tracker with JWT authentication, a status pipeline with an append-only history timeline, a response-rate dashboard, and server-side Excel export. Built as an npm workspaces monorepo.",
       id: "Aplikasi pelacak lamaran kerja full-stack dengan autentikasi JWT, pipeline status dengan riwayat append-only, dashboard response rate, dan ekspor Excel di sisi server. Dibangun sebagai monorepo npm workspaces.",
     },
+    summary: {
+      en: "Status pipeline, response-rate dashboard and Excel export.",
+      id: "Pipeline status, dashboard response rate dan ekspor Excel.",
+    },
+    category: "fullstack",
     tech: [
       { name: "React.js", icon: SiReact },
       { name: "TypeScript", icon: SiTypescript },
@@ -76,6 +90,11 @@ export const PROJECTS: Project[] = [
       en: "Collaborated with a 5 person team as Front-End Developer to build a web application using Laravel and Tailwind CSS, with MySQL for data and Docker for containerization. The team included a Digital Marketing specialist, two UI/UX Designers, and a Back-End Developer, working together from design through deployment.",
       id: "Berkolaborasi dengan tim beranggotakan 5 orang sebagai Front-End Developer untuk membangun aplikasi web menggunakan Laravel dan Tailwind CSS, dengan MySQL untuk data dan Docker untuk containerization. Tim terdiri dari satu spesialis Digital Marketing, dua UI/UX Designer, dan satu Back-End Developer, bekerja sama mulai dari desain hingga deployment.",
     },
+    summary: {
+      en: "Web app for a project-based internship program.",
+      id: "Aplikasi web untuk program magang berbasis proyek.",
+    },
+    category: "fullstack",
     tech: [
       { name: "Laravel", icon: SiLaravel },
       { name: "Tailwind CSS", icon: SiTailwindcss },
@@ -94,6 +113,11 @@ export const PROJECTS: Project[] = [
       en: "Landing page for a campus student organization (Himpunan Mahasiswa).",
       id: "Landing page untuk organisasi mahasiswa kampus (Himpunan Mahasiswa).",
     },
+    summary: {
+      en: "Landing page for a campus student organization.",
+      id: "Landing page untuk organisasi mahasiswa kampus.",
+    },
+    category: "frontend",
     tech: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
@@ -109,6 +133,11 @@ export const PROJECTS: Project[] = [
       en: "Melinjo seed ripeness classifier using Color Moment HSV and Random Forest, reaching 96.25% test accuracy. Undergraduate thesis project.",
       id: "Pengklasifikasi kematangan biji melinjo menggunakan Color Moment HSV dan Random Forest, mencapai akurasi uji 96.25%. Proyek skripsi sarjana.",
     },
+    summary: {
+      en: "Melinjo ripeness classifier, 96.25% test accuracy.",
+      id: "Klasifikasi kematangan melinjo, akurasi uji 96.25%.",
+    },
+    category: "ml",
     tech: [
       { name: "Flask", icon: SiFlask },
       { name: "Python", icon: SiPython },

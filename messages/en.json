@@ -36,7 +36,20 @@
     "pageHeading": "projects",
     "pageSubheading": "A selection of technical projects and experiments.",
     "websiteButton": "Website",
-    "sourceButton": "Source"
+    "sourceButton": "Source",
+    "filters": {
+      "all": "All",
+      "fullstack": "Full-stack",
+      "frontend": "Front-end",
+      "ml": "Machine learning"
+    },
+    "showcase": "Showcase",
+    "indexView": "Index",
+    "indexTitle": "All projects",
+    "moreTitle": "More experiments live on GitHub.",
+    "moreSub": "Smaller builds, learning projects and work in progress.",
+    "moreCta": "github.com/Deqii",
+    "emptyFilter": "No projects in this category yet."
   },
   "certificates": {
     "pageHeading": "certificates",
