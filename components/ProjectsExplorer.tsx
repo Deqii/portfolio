@@ -7,7 +7,7 @@ import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useLocale, useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import TiltCard from "@/components/ui/TiltCard";
-import type { Project, ProjectCategory } from "@/lib/data/projects";
+import { PROJECTS, type Project, type ProjectCategory } from "@/lib/data/projects";
 
 type Layout = "showcase" | "index";
 type Filter = "all" | ProjectCategory;
@@ -204,7 +204,8 @@ function IndexRow({
   );
 }
 
-export default function ProjectsExplorer({ projects }: { projects: Project[] }) {
+export default function ProjectsExplorer() {
+  const projects = PROJECTS;
   const locale = useLocale() as "en" | "id";
   const t = useTranslations("projects");
   const [filter, setFilter] = useState<Filter>("all");
