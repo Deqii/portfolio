@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Link2, X, LayoutGrid, List } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
@@ -34,6 +34,17 @@ function stageBackground(name: string) {
 }
 
 const SHOWCASE_SPANS = ["wide s12", "s5", "s7", "s7", "s5"];
+
+function showcaseSpans(count: number, all: boolean): string[] {
+  if (all) return SHOWCASE_SPANS;
+  const spans = ["wide s12"];
+  const rest = count - 1;
+  for (let i = 0; i < rest; i++) {
+    const remaining = rest - i;
+    spans.push(remaining === 1 && rest % 2 === 1 ? "s12" : "s6");
+  }
+  return spans;
+}
 
 function ShowcaseCard({
   project,
@@ -211,6 +222,25 @@ export default function ProjectsExplorer() {
   const [filter, setFilter] = useState<Filter>("all");
   const [layout, setLayout] = useState<Layout>("showcase");
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const lastFocused = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    lastFocused.current = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      lastFocused.current?.focus?.();
+    };
+  }, [lightbox]);
 
   const categories = useMemo(
     () => CATEGORY_ORDER.filter((c) => projects.some((p) => p.category === c)),
@@ -271,16 +301,19 @@ export default function ProjectsExplorer() {
         <p className="empty">{t("emptyFilter")}</p>
       ) : layout === "showcase" ? (
         <ul className="bento">
-          {filtered.map((project, i) => (
-            <li key={project.name} className={`cell ${SHOWCASE_SPANS[i] ?? "s5"}`}>
-              <ShowcaseCard
-                project={project}
-                locale={locale}
-                wide={i === 0}
-                onPreview={setLightbox}
-              />
-            </li>
-          ))}
+          {(() => {
+            const spans = showcaseSpans(filtered.length, filter === "all");
+            return filtered.map((project, i) => (
+              <li key={project.name} className={`cell ${spans[i] ?? "s5"}`}>
+                <ShowcaseCard
+                  project={project}
+                  locale={locale}
+                  wide={i === 0}
+                  onPreview={setLightbox}
+                />
+              </li>
+            ));
+          })()}
         </ul>
       ) : (
         <ul className="index">
@@ -308,18 +341,25 @@ export default function ProjectsExplorer() {
 
       {lightbox && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Screenshot preview"
           onClick={() => setLightbox(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 cursor-pointer"
         >
           <button
             type="button"
+            ref={closeBtnRef}
             onClick={() => setLightbox(null)}
             aria-label="Close"
             className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
           >
             <X size={28} />
           </button>
-          <div className="relative w-full max-w-3xl h-[70vh]">
+          <div
+            className="relative w-full max-w-3xl h-[70vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
             <Image
               src={lightbox}
               alt="Full size screenshot"
