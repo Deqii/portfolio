@@ -7,6 +7,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChatDock from "@/components/ChatDock";
 import { ThemeToggleProvider } from "@/components/ThemeToggleProvider";
 import { themeInitScript } from "@/lib/theme-script";
 
@@ -67,6 +68,7 @@ export default async function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <ChatDock />
           </ThemeToggleProvider>
         </NextIntlClientProvider>
       </body>
