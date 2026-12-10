@@ -10,9 +10,7 @@ export default function Container({
   className = "",
 }: ContainerProps) {
   return (
-    <div
-      className={`mx-auto max-w-container-max px-margin-mobile sm:px-margin-desktop ${className}`}
-    >
+    <div className={`wrap ${className}`}>
       {children}
     </div>
   );
