@@ -38,5 +38,34 @@
     "pageHeading": "contact",
     "pageSubheading": "Feel free to reach out through any of the channels below.",
     "downloadResume": "Download Resume"
+  },
+  "footer": {
+    "copyright": "© {year} tio.dev"
+  },
+  "chat": {
+    "openButton": "Ask about my work",
+    "title": "Ask about my work",
+    "subtitle": "Projects, stack, experience, availability",
+    "close": "Close chat",
+    "greeting": "Hi, I'm Tio's assistant. Ask me about his projects, stack, experience or availability.",
+    "typing": "Typing…",
+    "inputPlaceholder": "Type a question",
+    "send": "Send message",
+    "note": "Mock preview: replies are scripted from this site's content. Chat is not live yet.",
+    "suggestions": {
+      "built": "What has Tio built?",
+      "stack": "Which stack does he use?",
+      "availability": "Is he open to work?",
+      "contact": "How can I contact him?"
+    },
+    "fallback": "I can answer questions about Tio's projects, stack, experience, certificates and availability. Try one of the suggestions below.",
+    "answers": {
+      "availability": "Tio is open to full-time roles, remote work and freelance projects.",
+      "contact": "Email tioprayudha04@gmail.com, or find him on LinkedIn (tio-prayudha) and GitHub (Deqii). The Contact page has all the links.",
+      "stack": "Front end: React.js, Next.js, TypeScript and Tailwind CSS. Back end: Node.js with Express, Laravel and Flask. Databases: MySQL, PostgreSQL and MongoDB, with Prisma. Testing: Jest, Vitest and Playwright.",
+      "projects": "Tio has built a Job Application Tracker (React, TypeScript, Express, Prisma, MySQL), PBI Belajar Bekerja (Laravel, Tailwind CSS, Docker, with a team of 5), Daily Tracker (Svelte, TypeScript), MelinjoScan (a melinjo ripeness classifier) and a landing page for the HIMATIF student organization. The Projects page has the details.",
+      "experience": "Front-End Developer Intern at PT Teknologi Edukasi Indonesia (Oct 2025 to Jan 2026): he redesigned the Luarsekolah landing page and took Lighthouse from about 60 to 92. Before that, Coding Camp 2025 with DBS Foundation x Dicoding, where he led a team of 5. He graduated in Informatics Engineering from Universitas Sangga Buana in Oct 2026.",
+      "certificates": "11 certificates so far, including Coding Camp 2025 (DBS Foundation x Dicoding), React, The Complete Guide 2025 (Udemy), Microsoft Office Specialist Excel Associate and AI Class ASEAN. The Certificates page shows each one."
+    }
   }
 }

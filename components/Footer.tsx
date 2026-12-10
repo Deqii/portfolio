@@ -1,45 +1,34 @@
-import { Link as LinkIcon, Code2, Mail } from "lucide-react";
-import Container from "@/components/Container";
-import HoverScale from "@/components/HoverScale";
+import { getTranslations } from "next-intl/server";
+import { CONTACT_LINKS } from "@/lib/data/contact";
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("footer");
   const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full py-6">
-      <Container>
-        <div className="flex items-center justify-between">
-          <p className="text-body-md text-text-muted">© {year} tio.dev</p>
-
-          <div className="flex items-center gap-3">
-            <HoverScale
-              as="a"
-              href="#"
-              aria-label="Link"
-              className="rounded p-2 text-text-muted hover:bg-surface-container hover:text-on-surface cursor-pointer transition-colors"
-            >
-              <LinkIcon size={16} />
-            </HoverScale>
-            <HoverScale
-              as="a"
-              href="#"
-              aria-label="Source"
-              className="rounded p-2 text-text-muted hover:bg-surface-container hover:text-on-surface cursor-pointer transition-colors"
-            >
-              <Code2 size={16} />
-            </HoverScale>
-            <HoverScale
-              as="a"
-              href="mailto:tioprayudha07@gmail"
-              aria-label="Email"
-              className="rounded p-2 text-text-muted hover:bg-surface-container
-              hover:text-on-surface cursor-pointer transition-colors"
-            >
-              <Mail size={16} />
-            </HoverScale>
-          </div>
+    <footer className="site-footer">
+      <div className="wrap foot-in">
+        <p>{t("copyright", { year })}</p>
+        <div className="flex items-center gap-1">
+          {CONTACT_LINKS.map((link) => {
+            const Icon = link.icon;
+            const external = link.href.startsWith("http");
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-label={link.label}
+                className="icon-btn"
+                {...(external
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
+              >
+                <Icon size={16} />
+              </a>
+            );
+          })}
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }
