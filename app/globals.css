@@ -1981,6 +1981,11 @@ body {
   flex-wrap: wrap;
   gap: 14px;
 }
+.projects .row-stack .tech-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .projects .row-stack svg {
   width: 20px;
   height: 20px;
