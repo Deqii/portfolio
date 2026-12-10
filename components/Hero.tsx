@@ -17,7 +17,7 @@ export default function Hero() {
           <div className="flex-1 order-2 sm:order-1">
             <h1
               className="text-display-hero-mobile sm:text-display-hero text-on-surface text-2xl"
-              style={{ fontFamily: "var(--font-calistoga)" }}
+              style={{ fontFamily: "var(--fd)" }}
             >
               {t("greeting")}
             </h1>

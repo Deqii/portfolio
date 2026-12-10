@@ -5,6 +5,18 @@
   --background: #ffffff;
   --foreground: #171717;
 
+  /* Redesign tokens — light (contrast-balanced counterpart of mockup) */
+  --bg: #ffffff;
+  --bg2: #f6f6f6;
+  --bg3: #ededed;
+  --line: #e3e3e3;
+  --line2: #cfcfcf;
+  --fg: #0a0a0a;
+  --fg2: #4d4d4d;
+  --fg3: #6b6b6b;
+  --wrap: 1120px;
+  --g: clamp(16px, 4vw, 32px);
+
   --raw-surface: #f9f9f9;
   --raw-surface-dim: #dadada;
   --raw-surface-bright: #f9f9f9;
@@ -71,6 +83,16 @@
   --background: #0a0a0a;
   --foreground: #f0f1f1;
 
+  /* Redesign tokens — dark (mockup values) */
+  --bg: #0a0a0a;
+  --bg2: #121212;
+  --bg3: #1b1b1b;
+  --line: #262626;
+  --line2: #3b3b3b;
+  --fg: #fafafa;
+  --fg2: #b9b9b9;
+  --fg3: #8f8f8f;
+
   --raw-surface: #0a0a0a;
   --raw-surface-dim: #1a1a1a;
   --raw-surface-bright: #141414;
@@ -105,6 +127,16 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Redesign tokens */
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-bg3: var(--bg3);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-fg: var(--fg);
+  --color-fg2: var(--fg2);
+  --color-fg3: var(--fg3);
 
   --color-surface: var(--raw-surface);
   --color-surface-dim: var(--raw-surface-dim);
@@ -210,6 +242,14 @@
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--fb);
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--g));
+  margin-inline: auto;
+  padding-inline: var(--g);
 }
