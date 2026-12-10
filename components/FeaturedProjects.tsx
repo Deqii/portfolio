@@ -2,143 +2,187 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { X, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Link2, X } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
-import Container from "@/components/Container";
-import { PROJECTS } from "@/lib/data/projects";
-import FadeInSection from "@/components/FadeInSection";
-import HoverScale from "./HoverScale";
 import { useLocale, useTranslations } from "next-intl";
-import { truncate } from "@/lib/utils";
+import Container from "@/components/Container";
+import Button from "@/components/ui/Button";
+import TiltCard from "@/components/ui/TiltCard";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { PROJECTS, type Project } from "@/lib/data/projects";
 
-export default function FeaturedProjects() {
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const locale = useLocale() as "en" | "id";
+const STAGE_HUES: Record<string, [number, number]> = {
+  "Job Application Tracker": [92, 127],
+  "PBI Belajar Bekerja": [62, 97],
+};
+
+function stageBackground(name: string) {
+  const [a, b] = STAGE_HUES[name] ?? [200, 240];
+  return {
+    background: [
+      `radial-gradient(120% 100% at 90% -10%, oklch(0.5 0.14 ${a} / 0.85), transparent 60%)`,
+      `radial-gradient(90% 80% at 0% 110%, oklch(0.36 0.1 ${b} / 0.8), transparent 60%)`,
+      `oklch(0.21 0.045 ${a})`,
+    ].join(", "),
+  };
+}
+
+function ProjectCard({
+  project,
+  locale,
+  tall,
+  onOpenImage,
+}: {
+  project: Project;
+  locale: "en" | "id";
+  tall: boolean;
+  onOpenImage: (src: string) => void;
+}) {
   const t = useTranslations("projects");
 
   return (
-    <Container>
-      <FadeInSection>
-        <section className="py-12">
-          <h2 className="text-headline-section text-on-surface mb-6">
-            {t("featuredHeading")}
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {PROJECTS.filter((project) => project.featured).map((project) => (
-              <HoverScale
-                key={project.name}
-                className="rounded-lg border border-border-light overflow-hidden"
-              >
-                <HoverScale
-                  as="button"
-                  type="button"
-                  onClick={() => setLightboxImage(project.image)}
-                  className="relative h-40 w-full bg-surface-container-high cursor-pointer"
-                >
-                  <Image
-                    src={project.image}
-                    alt={`${project.name} screenshot`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </HoverScale>
-
-                <div className="p-6">
-                  <h3 className="text-headline-item text-on-surface mb-2">
-                    {project.name}
-                  </h3>
-                  <p className="text-body-md text-text-muted mb-4">
-                    {truncate(project.description[locale], 160)}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech.name}
-                        className="inline-flex items-center gap-1.5 text-label-tag font-mono text-on-surface-variant bg-surface-muted rounded-full px-3 py-1.5"
-                      >
-                        {tech.icon && (
-                          <tech.icon size={14} color="currentColor" />
-                        )}
-                        {tech.name}
-                      </span>
-                    ))}
-                  </div>
-
-                  {project.liveUrl && (
-                    <HoverScale
-                      as="a"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded bg-primary text-on-primary px-3 py-2 text-body-md hover:opacity-90 transition-opacity mr-2"
-                    >
-                      <ExternalLink size={16} /> Live
-                    </HoverScale>
-                  )}
-                  {project.sourceUrl ? (
-                    <HoverScale
-                      as="a"
-                      href={project.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded bg-primary text-on-primary px-3 py-2 text-body-md hover:opacity-90 transition-opacity"
-                    >
-                      <SiGithub size={16} /> Source
-                    </HoverScale>
-                  ) : (
-                    <HoverScale
-                      as="button"
-                      type="button"
-                      className="inline-flex items-center gap-2 rounded bg-surface-container-high text-text-muted px-3 py-2 text-body-md cursor-not-allowed"
-                    >
-                      <SiGithub size={16} /> Source
-                    </HoverScale>
-                  )}
-                </div>
-              </HoverScale>
-            ))}
-          </div>
-          <div className="mt-8 flex justify-center">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-body-md text-on-surface hover:opacity-70 transition-opacity"
-            >
-              {t("moreProjects")} <ArrowRight size={16} />{" "}
-            </Link>
-          </div>
-        </section>
-
-        {lightboxImage && (
-          <div
-            onClick={() => setLightboxImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 cursor-pointer"
+    <li className="cell">
+      <TiltCard className={tall ? "tall" : undefined}>
+        <div className="stage" style={stageBackground(project.name)}>
+          {project.badge && (
+            <span className="badge">{project.badge[locale]}</span>
+          )}
+          <a
+            className="open"
+            href={project.liveUrl ?? "/projects"}
+            aria-label={`Open ${project.name}`}
+            {...(project.liveUrl
+              ? { target: "_blank", rel: "noreferrer" }
+              : {})}
           >
-            <HoverScale
-              as="button"
-              type="button"
-              onClick={() => setLightboxImage(null)}
-              aria-label="Close"
-              className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
-            >
-              <X size={28} />
-            </HoverScale>
-
-            <div className="relative w-full max-w-3xl h-[70vh]">
+            <ArrowUpRight size={18} className="ic" />
+          </a>
+          <button
+            type="button"
+            className="shot"
+            style={{ width: tall ? "min(62%, 560px)" : "min(78%, 460px)" }}
+            onClick={() => onOpenImage(project.image)}
+            aria-label={`Preview ${project.name}`}
+          >
+            <div className="shot-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <b>{project.name}</b>
+            </div>
+            <div className="shot-img">
               <Image
-                src={lightboxImage}
-                alt="Full size screenshot"
+                src={project.image}
+                alt={`${project.name} screenshot`}
                 fill
-                sizes="(max-width: 768px) 100vw, 768px"
-                className="object-contain"
+                sizes="(max-width: 1000px) 80vw, 40vw"
+                style={{ objectFit: "cover", objectPosition: "top" }}
               />
             </div>
+          </button>
+        </div>
+
+        <div className="pj-body">
+          <h3>{project.name}</h3>
+          <p className="desc">{project.description[locale]}</p>
+          <div className="stack">
+            {project.tech.map((tech) => {
+              const Icon = tech.icon;
+              return (
+                <span key={tech.name} className="tech">
+                  {Icon ? <Icon size={12} color="currentColor" /> : null}
+                  <span>{tech.name}</span>
+                </span>
+              );
+            })}
           </div>
-        )}
-      </FadeInSection>
-    </Container>
+          <div className="acts">
+            {project.liveUrl && (
+              <Button
+                href={project.liveUrl}
+                variant="solid"
+                size="sm"
+                external
+              >
+                <Link2 size={16} className="ic" />
+                {t("websiteButton")}
+              </Button>
+            )}
+            {project.sourceUrl && (
+              <Button
+                href={project.sourceUrl}
+                variant="line"
+                size="sm"
+                external
+              >
+                <SiGithub size={16} className="ic" />
+                {t("sourceButton")}
+              </Button>
+            )}
+          </div>
+        </div>
+      </TiltCard>
+    </li>
+  );
+}
+
+export default function FeaturedProjects() {
+  const [lightbox, setLightbox] = useState<string | null>(null);
+  const locale = useLocale() as "en" | "id";
+  const t = useTranslations("projects");
+
+  const featured = PROJECTS.filter((p) => p.featured);
+
+  return (
+    <div className="home">
+      <Container>
+        <section className="sec">
+          <ScrollReveal as="div" className="feat-head">
+            <h2 className="sec-h">{t("featuredHeading")}</h2>
+            <Button href="/projects" variant="line" size="sm">
+              {t("allProjects")}
+              <ArrowRight size={16} className="ic" />
+            </Button>
+          </ScrollReveal>
+
+          <ul className="bento">
+            {featured.map((project, i) => (
+              <ProjectCard
+                key={project.name}
+                project={project}
+                locale={locale}
+                tall={i === 0}
+                onOpenImage={setLightbox}
+              />
+            ))}
+          </ul>
+        </section>
+      </Container>
+
+      {lightbox && (
+        <div
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 cursor-pointer"
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            aria-label="Close"
+            className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
+          >
+            <X size={28} />
+          </button>
+          <div className="relative w-full max-w-3xl h-[70vh]">
+            <Image
+              src={lightbox}
+              alt="Full size screenshot"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

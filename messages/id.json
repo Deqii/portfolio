@@ -8,21 +8,30 @@
   "home": {
     "greeting": "hai, saya tio. 👋",
     "location": "Fullstack Developer dari Bandung, Indonesia 🇮🇩",
-    "tagline": "Membangun aplikasi web end-to-end, dari logika backend hingga UI yang rapi.",
-    "chatNote": "Untuk tanya jawab, silakan",
-    "chatAction": "mulai chat",
-    "chatComingSoon": "fitur chat segera hadir.",
-    "resumeButton": "Resume"
+    "pitch": "Saya membangun aplikasi web end-to-end, dengan React dan Next.js di sisi frontend serta Node, Laravel, atau Flask di belakangnya. Karya terbaru termasuk landing page yang naik dari Lighthouse 68 ke 92 dan pengklasifikasi kematangan melinjo dengan akurasi uji 96.25%.",
+    "viewProjects": "Lihat proyek",
+    "resumeButton": "Resume",
+    "hereCity": "Bandung",
+    "hereZone": "WIB, UTC+7",
+    "socials": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Email"
+    }
   },
-  "workEducation": {
+  "background": {
+    "heading": "latar belakang",
+    "sub": "Tempat saya bekerja dan menempuh pendidikan.",
     "experienceTab": "Pengalaman",
     "educationTab": "Pendidikan"
   },
   "skills": {
-    "heading": "keahlian"
+    "heading": "keahlian",
+    "sub": "Bahasa, framework, dan alat yang saya gunakan."
   },
   "projects": {
     "featuredHeading": "proyek unggulan",
+    "allProjects": "Semua proyek",
     "moreProjects": "Lihat Semua Proyek",
     "pageHeading": "proyek",
     "pageSubheading": "Kumpulan proyek teknis dan eksperimen.",
@@ -64,7 +73,7 @@
       "contact": "Email tioprayudha04@gmail.com, atau temukan dia di LinkedIn (tio-prayudha) dan GitHub (Deqii). Halaman Kontak memuat semua tautannya.",
       "stack": "Front end: React.js, Next.js, TypeScript dan Tailwind CSS. Back end: Node.js dengan Express, Laravel dan Flask. Database: MySQL, PostgreSQL dan MongoDB, dengan Prisma. Testing: Jest, Vitest dan Playwright.",
       "projects": "Tio telah membangun Job Application Tracker (React, TypeScript, Express, Prisma, MySQL), PBI Belajar Bekerja (Laravel, Tailwind CSS, Docker, bersama tim 5 orang), Daily Tracker (Svelte, TypeScript), MelinjoScan (klasifikasi kematangan melinjo) dan landing page untuk organisasi mahasiswa HIMATIF. Halaman Proyek memuat detailnya.",
-      "experience": "Magang Front-End Developer di PT Teknologi Edukasi Indonesia (Okt 2025 - Jan 2026): ia mendesain ulang landing page Luarsekolah dan menaikkan Lighthouse dari sekitar 60 ke 92. Sebelumnya, Coding Camp 2025 bersama DBS Foundation x Dicoding, di mana ia memimpin tim berisi 5 orang. Ia lulus Teknik Informatika dari Universitas Sangga Buana pada Okt 2026.",
+      "experience": "Magang Front-End Developer di PT Teknologi Edukasi Indonesia (Okt 2025 - Jan 2026): ia mendesain ulang landing page Luarsekolah dan menaikkan Lighthouse desktop dari 68 ke 92. Sebelumnya, Coding Camp 2025 bersama DBS Foundation x Dicoding, di mana ia memimpin tim berisi 5 orang hingga skor akhir 87/100. Ia lulus Teknik Informatika dari Universitas Sangga Buana pada Okt 2026 dengan IPK 3.88.",
       "certificates": "Sejauh ini 11 sertifikat, termasuk Coding Camp 2025 (DBS Foundation x Dicoding), React, The Complete Guide 2025 (Udemy), Microsoft Office Specialist Excel Associate dan AI Class ASEAN. Halaman Sertifikat menampilkan semuanya."
     }
   }

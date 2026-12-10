@@ -29,6 +29,7 @@ export interface Project {
   sourceUrl: string | null;
   liveUrl?: string;
   featured?: boolean;
+  badge?: { en: string; id: string };
 }
 
 export const PROJECTS: Project[] = [
@@ -67,6 +68,7 @@ export const PROJECTS: Project[] = [
     image: "/img/project-job-tracker.webp",
     sourceUrl: "https://github.com/Deqii/dq-job-tracker",
     featured: true,
+    badge: { en: "npm workspaces monorepo", id: "monorepo npm workspaces" },
   },
   {
     name: "PBI Belajar Bekerja",
@@ -84,6 +86,7 @@ export const PROJECTS: Project[] = [
     sourceUrl: "https://github.com/Deqii/pbi-belajar-bekerja",
     liveUrl: "https://belajar-bekerja.vercel.app/",
     featured: true,
+    badge: { en: "Team of 5, Front-End role", id: "Tim 5 orang, peran Front-End" },
   },
   {
     name: "Project Himatif",
