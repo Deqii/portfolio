@@ -1,7 +1,8 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, Ref } from "react";
 
 type IconButtonProps = ComponentPropsWithoutRef<"button"> & {
   bordered?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 };
 
 export default function IconButton({
@@ -9,6 +10,7 @@ export default function IconButton({
   className,
   children,
   type = "button",
+  ref,
   ...rest
 }: IconButtonProps) {
   const cls = ["icon-btn", bordered ? "bd" : "", className ?? ""]
@@ -16,7 +18,7 @@ export default function IconButton({
     .join(" ");
 
   return (
-    <button type={type} className={cls} {...rest}>
+    <button ref={ref} type={type} className={cls} {...rest}>
       {children}
     </button>
   );
