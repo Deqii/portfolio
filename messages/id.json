@@ -36,7 +36,20 @@
     "pageHeading": "proyek",
     "pageSubheading": "Kumpulan proyek teknis dan eksperimen.",
     "websiteButton": "Situs",
-    "sourceButton": "Sumber"
+    "sourceButton": "Sumber",
+    "filters": {
+      "all": "Semua",
+      "fullstack": "Full-stack",
+      "frontend": "Front-end",
+      "ml": "Machine learning"
+    },
+    "showcase": "Showcase",
+    "indexView": "Index",
+    "indexTitle": "Semua proyek",
+    "moreTitle": "Eksperimen lainnya ada di GitHub.",
+    "moreSub": "Proyek kecil, pembelajaran, dan yang sedang dikerjakan.",
+    "moreCta": "github.com/Deqii",
+    "emptyFilter": "Belum ada proyek di kategori ini."
   },
   "certificates": {
     "pageHeading": "sertifikat",
