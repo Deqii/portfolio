@@ -59,7 +59,7 @@ function ShowcaseCard({
           <a
             className="open"
             href={project.liveUrl}
-            aria-label={`Open ${project.name}`}
+            aria-label={t("openAria", { name: project.name })}
             target="_blank"
             rel="noreferrer"
           >
@@ -71,7 +71,7 @@ function ShowcaseCard({
           className="shot"
           style={{ width: wide ? "min(62%, 560px)" : "min(78%, 460px)" }}
           onClick={() => onPreview(project.image)}
-          aria-label={`Preview ${project.name}`}
+          aria-label={t("previewAria", { name: project.name })}
         >
           <div className="shot-bar" aria-hidden="true">
             <i />
@@ -82,7 +82,7 @@ function ShowcaseCard({
           <div className="shot-img">
             <Image
               src={project.image}
-              alt={`${project.name} screenshot`}
+              alt={t("screenshotAlt", { name: project.name })}
               fill
               sizes={wide ? "(max-width: 1000px) 62vw, 560px" : "(max-width: 1000px) 78vw, 460px"}
               style={{ objectFit: "cover", objectPosition: "top" }}
@@ -143,7 +143,7 @@ function IndexRow({
           className="thumb"
           style={stageBackground(project.name)}
           onClick={() => onPreview(project.image)}
-          aria-label={`Preview ${project.name}`}
+          aria-label={t("previewAria", { name: project.name })}
         >
           <div className="mini-win">
             <div className="mw-bar" aria-hidden="true">
@@ -154,7 +154,7 @@ function IndexRow({
             <div className="mini-img">
               <Image
                 src={project.image}
-                alt={`${project.name} screenshot`}
+                alt={t("screenshotAlt", { name: project.name })}
                 fill
                 sizes="176px"
                 style={{ objectFit: "cover", objectPosition: "top" }}
@@ -249,7 +249,7 @@ export default function ProjectsExplorer() {
   return (
     <>
       <div className="ctrl">
-        <div className="filters" role="group" aria-label="Filter projects">
+        <div className="filters" role="group" aria-label={t("filterAriaLabel")}>
           {chips.map((c) => (
             <button
               key={c}
@@ -264,7 +264,7 @@ export default function ProjectsExplorer() {
           ))}
         </div>
 
-        <div className="seg" role="group" aria-label="Layout">
+        <div className="seg" role="group" aria-label={t("layoutAriaLabel")}>
           <button
             type="button"
             className={layout === "showcase" ? "on" : ""}
@@ -334,7 +334,7 @@ export default function ProjectsExplorer() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Screenshot preview"
+          aria-label={t("previewAriaLabel")}
           onClick={() => setLightbox(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 cursor-pointer"
         >
@@ -342,7 +342,7 @@ export default function ProjectsExplorer() {
             type="button"
             ref={closeBtnRef}
             onClick={() => setLightbox(null)}
-            aria-label="Close"
+            aria-label={t("closeLabel")}
             className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
           >
             <X size={28} />
@@ -353,7 +353,7 @@ export default function ProjectsExplorer() {
           >
             <Image
               src={lightbox}
-              alt="Full size screenshot"
+              alt={t("fullSizeAlt")}
               fill
               sizes="(max-width: 768px) 100vw, 768px"
               className="object-contain"

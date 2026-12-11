@@ -3,7 +3,12 @@
     "home": "home",
     "projects": "projects",
     "certificates": "certificates",
-    "contact": "contact"
+    "contact": "contact",
+    "brandAria": "tio.dev, home",
+    "primaryAria": "Primary",
+    "downloadResumeAria": "Download resume",
+    "toggleThemeAria": "Toggle dark mode",
+    "switchLangAria": "Switch language"
   },
   "home": {
     "greeting": "hi, I'm tio. 👋",
@@ -17,7 +22,9 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "email": "Email"
-    }
+    },
+    "portraitAlt": "Tio in a graduation sash, standing on a staircase outdoors",
+    "techStackAria": "Tech stack"
   },
   "background": {
     "heading": "background",
@@ -49,7 +56,16 @@
     "moreTitle": "More experiments live on GitHub.",
     "moreSub": "Smaller builds, learning projects and work in progress.",
     "moreCta": "github.com/Deqii",
-    "emptyFilter": "No projects in this category yet."
+    "emptyFilter": "No projects in this category yet.",
+    "filterAriaLabel": "Filter projects",
+    "layoutAriaLabel": "Layout",
+    "previewAriaLabel": "Screenshot preview",
+    "closeLabel": "Close",
+    "fullSizeAlt": "Full size screenshot",
+    "openAria": "Open {name}",
+    "previewAria": "Preview {name}",
+    "screenshotAlt": "{name} screenshot",
+    "enlargeAria": "Enlarge {name}"
   },
   "certificates": {
     "pageHeading": "certificates",
@@ -114,6 +130,8 @@
       "projects": "Tio has built a Job Application Tracker (React, TypeScript, Express, Prisma, MySQL), PBI Belajar Bekerja (Laravel, Tailwind CSS, Docker, with a team of 5), Daily Tracker (Svelte, TypeScript), MelinjoScan (a melinjo ripeness classifier) and a landing page for the HIMATIF student organization. The Projects page has the details.",
       "experience": "Front-End Developer Intern at PT Teknologi Edukasi Indonesia (Oct 2025 to Jan 2026): he redesigned the Luarsekolah landing page and took desktop Lighthouse from 68 to 92. Before that, Coding Camp 2025 with DBS Foundation x Dicoding, where he led a team of 5 to a final score of 87/100. He graduated in Informatics Engineering from Universitas Sangga Buana in Oct 2026 with a GPA of 3.88.",
       "certificates": "11 certificates so far, including Coding Camp 2025 (DBS Foundation x Dicoding), React, The Complete Guide 2025 (Udemy), Microsoft Office Specialist Excel Associate and AI Class ASEAN. The Certificates page shows each one."
-    }
+    },
+    "assistantAria": "Chat assistant",
+    "messageAria": "Message"
   }
 }

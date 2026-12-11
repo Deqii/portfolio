@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X } from "lucide-react";
 import HoverScale from "@/components/HoverScale";
+import { useTranslations } from "next-intl";
 
 interface ProjectImageLightboxProps {
   src: string;
@@ -19,6 +20,7 @@ export default function ProjectImageLightbox({
   sizes,
   className,
 }: ProjectImageLightboxProps) {
+  const t = useTranslations("projects");
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -48,7 +50,7 @@ export default function ProjectImageLightbox({
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Enlarge ${alt}`}
+        aria-label={t("enlargeAria", { name: alt })}
         className="absolute inset-0 z-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       />
       {open &&
@@ -64,7 +66,7 @@ export default function ProjectImageLightbox({
               as="button"
               type="button"
               onClick={close}
-              aria-label="Close"
+              aria-label={t("closeLabel")}
               className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
             >
               <X size={28} />
@@ -73,7 +75,7 @@ export default function ProjectImageLightbox({
             <div className="relative w-full max-w-3xl h-[70vh]">
               <Image
                 src={src}
-                alt="Full size screenshot"
+                alt={t("fullSizeAlt")}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-contain"

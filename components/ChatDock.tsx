@@ -115,7 +115,7 @@ export default function ChatDock() {
         <section
           className={out ? "chat out" : "chat fresh"}
           role="dialog"
-          aria-label="Chat assistant"
+          aria-label={t("assistantAria")}
         >
           <div className="chat-h">
             <div className="chat-av" aria-hidden="true">
@@ -156,7 +156,7 @@ export default function ChatDock() {
           <div className="chat-f">
             <input
               type="text"
-              aria-label="Message"
+              aria-label={t("messageAria")}
               placeholder={t("inputPlaceholder")}
               value={input}
               onChange={(e) => setInput(e.target.value)}

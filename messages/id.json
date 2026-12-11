@@ -3,7 +3,12 @@
     "home": "home",
     "projects": "projects",
     "certificates": "certificates",
-    "contact": "contact"
+    "contact": "contact",
+    "brandAria": "tio.dev, beranda",
+    "primaryAria": "Utama",
+    "downloadResumeAria": "Unduh resume",
+    "toggleThemeAria": "Ubah mode gelap",
+    "switchLangAria": "Ganti bahasa"
   },
   "home": {
     "greeting": "hai, saya tio. 👋",
@@ -17,7 +22,9 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "email": "Email"
-    }
+    },
+    "portraitAlt": "Tio memakai selempang wisuda, berdiri di tangga luar ruangan",
+    "techStackAria": "Tumpukan teknologi"
   },
   "background": {
     "heading": "latar belakang",
@@ -49,7 +56,16 @@
     "moreTitle": "Eksperimen lainnya ada di GitHub.",
     "moreSub": "Proyek kecil, pembelajaran, dan yang sedang dikerjakan.",
     "moreCta": "github.com/Deqii",
-    "emptyFilter": "Belum ada proyek di kategori ini."
+    "emptyFilter": "Belum ada proyek di kategori ini.",
+    "filterAriaLabel": "Filter proyek",
+    "layoutAriaLabel": "Tata letak",
+    "previewAriaLabel": "Pratinjau tangkapan layar",
+    "closeLabel": "Tutup",
+    "fullSizeAlt": "Tangkapan layar ukuran penuh",
+    "openAria": "Buka {name}",
+    "previewAria": "Pratinjau {name}",
+    "screenshotAlt": "Tangkapan layar {name}",
+    "enlargeAria": "Perbesar {name}"
   },
   "certificates": {
     "pageHeading": "sertifikat",
@@ -114,6 +130,8 @@
       "projects": "Tio telah membangun Job Application Tracker (React, TypeScript, Express, Prisma, MySQL), PBI Belajar Bekerja (Laravel, Tailwind CSS, Docker, bersama tim 5 orang), Daily Tracker (Svelte, TypeScript), MelinjoScan (klasifikasi kematangan melinjo) dan landing page untuk organisasi mahasiswa HIMATIF. Halaman Proyek memuat detailnya.",
       "experience": "Magang Front-End Developer di PT Teknologi Edukasi Indonesia (Okt 2025 - Jan 2026): ia mendesain ulang landing page Luarsekolah dan menaikkan Lighthouse desktop dari 68 ke 92. Sebelumnya, Coding Camp 2025 bersama DBS Foundation x Dicoding, di mana ia memimpin tim berisi 5 orang hingga skor akhir 87/100. Ia lulus Teknik Informatika dari Universitas Sangga Buana pada Okt 2026 dengan IPK 3.88.",
       "certificates": "Sejauh ini 11 sertifikat, termasuk Coding Camp 2025 (DBS Foundation x Dicoding), React, The Complete Guide 2025 (Udemy), Microsoft Office Specialist Excel Associate dan AI Class ASEAN. Halaman Sertifikat menampilkan semuanya."
-    }
+    },
+    "assistantAria": "Asisten chat",
+    "messageAria": "Pesan"
   }
 }

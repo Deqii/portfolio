@@ -33,11 +33,11 @@ export default function Navbar() {
   return (
     <header className="site-header" data-scrolled={scrolled ? "true" : "false"}>
       <div className="wrap nav-in">
-        <Link href="/" className="brand" aria-label="tio.dev, home">
+        <Link href="/" className="brand" aria-label={t("brandAria")}>
           tio<i>.dev</i>
         </Link>
 
-        <nav className="pill" aria-label="Primary">
+        <nav className="pill" aria-label={t("primaryAria")}>
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -56,13 +56,13 @@ export default function Navbar() {
           <a
             href={RESUME_HREF}
             download
-            aria-label="Download resume"
+            aria-label={t("downloadResumeAria")}
             className="icon-btn"
           >
             <FileText size={18} />
           </a>
           <IconButton
-            aria-label="Toggle dark mode"
+            aria-label={t("toggleThemeAria")}
             onClick={toggleTheme}
           >
             {mounted && theme === "dark" ? (
@@ -74,7 +74,7 @@ export default function Navbar() {
           <Link
             href={pathname}
             locale={otherLocale}
-            aria-label="Switch language"
+            aria-label={t("switchLangAria")}
             className="lang"
           >
             <Globe size={18} />
