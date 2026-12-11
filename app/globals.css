@@ -1691,6 +1691,7 @@ body {
 .certificates .shot {
   position: absolute;
   left: 50%;
+  top: 22px;
   bottom: -12px;
   width: min(84%, 460px);
   translate: -50% 0;
@@ -1706,6 +1707,9 @@ body {
   display: flex;
   flex-direction: column;
   cursor: pointer;
+}
+.certificates .shot.static {
+  cursor: default;
 }
 .certificates .shot-bar {
   height: 28px;
@@ -1744,14 +1748,17 @@ body {
 .certificates .shot-img {
   position: relative;
   width: 100%;
-  aspect-ratio: 7 / 5;
-  flex: none;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .certificates .shot-img img {
   display: block;
+  object-fit: cover;
+  object-position: top;
 }
 .certificates .noimg {
-  aspect-ratio: 7 / 5;
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   place-items: center;
   align-content: center;
@@ -1824,7 +1831,7 @@ body {
   margin-top: auto;
   padding-top: 6px;
 }
-.certificates .cc-foot time {
+.certificates .cc-foot .when {
   font-size: 14px;
   color: var(--fg2);
 }

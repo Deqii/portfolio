@@ -56,11 +56,18 @@ function CertificateCard({
       <ScrollReveal as="article" className="cc">
         <div className="stage" style={certificateStageBackground(cert.title)}>
           {cert.image ? (
-            <button
-              type="button"
+            <div
               className="shot"
+              role="button"
+              tabIndex={0}
               onClick={() => onPreview(cert.image!)}
-              aria-label={`Preview ${cert.title}`}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onPreview(cert.image!);
+                }
+              }}
+              aria-label={t("previewAriaLabel", { title: cert.title })}
             >
               <div className="shot-bar" aria-hidden="true">
                 <i />
@@ -71,15 +78,18 @@ function CertificateCard({
               <div className="shot-img">
                 <Image
                   src={cert.image}
-                  alt={`${cert.title} certificate`}
+                  alt={t("previewAlt", {
+                    title: cert.title,
+                    issuer: cert.issuer,
+                  })}
                   fill
                   sizes="(max-width: 700px) 84vw, 460px"
                   style={{ objectFit: "cover" }}
                 />
               </div>
-            </button>
+            </div>
           ) : (
-            <div className="shot">
+            <div className="shot static">
               <div className="shot-bar" aria-hidden="true">
                 <i />
                 <i />
@@ -119,7 +129,11 @@ function CertificateCard({
           </div>
 
           <div className="cc-foot">
-            {cert.date ? <time>{cert.date}</time> : <span />}
+            {cert.date ? (
+              <span className="when">{cert.date}</span>
+            ) : (
+              <span />
+            )}
             {cert.link ? (
               <Button href={cert.link} variant="line" size="sm" external>
                 {t("view")} <ExternalLink size={14} className="ic" />
@@ -149,13 +163,21 @@ export default function CertificatesExplorer() {
   const [filter, setFilter] = useState<Filter>("all");
   const [lightbox, setLightbox] = useState<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!lightbox) return;
     lastFocused.current = document.activeElement as HTMLElement | null;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
+      if (e.key === "Escape") {
+        setLightbox(null);
+        return;
+      }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeBtnRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -265,9 +287,10 @@ export default function CertificatesExplorer() {
 
       {lightbox && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Screenshot preview"
+          aria-label={t("lightboxLabel")}
           onClick={() => setLightbox(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 cursor-pointer"
         >
@@ -275,7 +298,7 @@ export default function CertificatesExplorer() {
             type="button"
             ref={closeBtnRef}
             onClick={() => setLightbox(null)}
-            aria-label="Close"
+            aria-label={t("close")}
             className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
           >
             <X size={28} />
@@ -286,7 +309,7 @@ export default function CertificatesExplorer() {
           >
             <Image
               src={lightbox}
-              alt="Full size certificate"
+              alt={t("fullSizeAlt")}
               fill
               sizes="(max-width: 768px) 100vw, 768px"
               className="object-contain"
