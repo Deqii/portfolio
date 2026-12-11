@@ -2335,3 +2335,264 @@ body {
   letter-spacing: 0;
   color: var(--fg3);
 }
+
+/* ============================================================
+   Fase 7 — Halaman Contact (postcard, copy email)
+   Scoped under .contact.
+   ============================================================ */
+.contact {
+  overflow-x: clip;
+}
+.contact .ph {
+  padding-block: clamp(48px, 8vw, 104px) 0;
+}
+.contact .title {
+  font-family: var(--fd);
+  font-size: clamp(54px, 15vw, 176px);
+  line-height: 0.88;
+  letter-spacing: -0.034em;
+  color: var(--fg);
+}
+.contact .lede {
+  margin-top: 24px;
+  max-width: 50ch;
+  font-size: clamp(17px, 1.6vw, 19px);
+  color: var(--fg2);
+}
+.contact .c-hero {
+  display: grid;
+  gap: 36px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .contact .c-hero {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 72px;
+  }
+}
+.contact .portrait {
+  position: relative;
+  width: min(100%, 320px);
+  justify-self: end;
+  margin-top: 24px;
+}
+.contact .portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  rotate: -5deg;
+}
+.contact .frame {
+  position: relative;
+  rotate: 3deg;
+  aspect-ratio: 420 / 448;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 36px 70px -30px rgb(0 0 0 / 0.75);
+  background: var(--bg3);
+  container-type: inline-size;
+}
+.contact .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.contact .pc-hi {
+  position: absolute;
+  left: 7%;
+  top: 6.5%;
+  margin: 0;
+  font-family: var(--fd);
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.034em;
+  line-height: 0.88;
+  font-size: 12.5cqw;
+  color: oklch(0.97 0.02 85);
+  text-shadow: 0 2px 18px rgb(20 10 50 / 0.45);
+}
+@media (max-width: 899px) {
+  .contact .portrait {
+    justify-self: start;
+    width: 220px;
+    margin-left: 8px;
+  }
+}
+.contact .mail-row {
+  margin-top: clamp(36px, 5vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+.contact .mail-big {
+  font: 800 clamp(26px, 4.4vw, 56px) / 1 var(--fd);
+  font-stretch: 80%;
+  letter-spacing: -0.04em;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--line2);
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+.contact .mail-big:hover {
+  border-color: var(--fg);
+}
+.contact .mail-row .btn .ic {
+  width: 16px;
+  height: 16px;
+}
+.contact .cp-ic {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.contact .cp-ic .ic {
+  position: absolute;
+  inset: 0;
+}
+.contact .cp .cpy {
+  transition: opacity 0.2s, scale 0.2s;
+}
+.contact .cp .chk {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.contact .cp.done .cpy {
+  opacity: 0;
+  scale: 0.6;
+}
+.contact .cp.done .chk {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact .cp .cpy,
+  .contact .cp .chk {
+    transition: none;
+  }
+}
+.contact .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.contact .c-grid {
+  display: grid;
+  gap: 48px;
+  margin-top: clamp(48px, 7vw, 88px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .contact .c-grid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 72px;
+  }
+}
+.contact .links {
+  border-top: 1px solid var(--line);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.contact .links li {
+  border-bottom: 1px solid var(--line);
+}
+.contact .link-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.contact .link-row:hover {
+  background: var(--bg2);
+}
+.contact .link-row .ico {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--bg3);
+  font-size: 19px;
+}
+.contact .lbl {
+  display: block;
+  font: 700 24px / 1.1 var(--fd);
+  font-stretch: 90%;
+  letter-spacing: -0.025em;
+}
+.contact .val {
+  display: block;
+  margin-top: 4px;
+  color: var(--fg3);
+  font: 400 13.5px var(--fm);
+  overflow-wrap: anywhere;
+}
+.contact .go {
+  font-size: 22px;
+  color: var(--fg3);
+}
+.contact .c-cta {
+  margin-top: 32px;
+}
+.contact .aside {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 26px;
+  background: var(--bg2);
+  display: grid;
+  gap: 22px;
+  margin: 0;
+}
+.contact .aside dt {
+  color: var(--fg3);
+  font-size: 13.5px;
+}
+.contact .aside dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.contact .aside dd small {
+  display: block;
+  margin-top: 2px;
+  color: var(--fg3);
+  font: 400 13px var(--fm);
+  font-weight: 400;
+}
+.contact .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: var(--fg2);
+  background: var(--bg);
+  margin-top: 2px;
+}
+.contact .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+.contact .avail {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--fg2);
+  margin-top: 10px;
+}
+.contact .c-bottom-space {
+  height: clamp(56px, 8vw, 112px);
+}
