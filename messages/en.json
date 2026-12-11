@@ -54,7 +54,24 @@
   "certificates": {
     "pageHeading": "certificates",
     "pageSubheading": "Certifications and training completed.",
-    "viewCertificate": "View Certificate"
+    "filters": {
+      "all": "All",
+      "web": "Web",
+      "cloudData": "Cloud & data",
+      "programming": "Programming",
+      "ai": "AI",
+      "other": "Other"
+    },
+    "filterAriaLabel": "Filter certificates",
+    "undated": "undated",
+    "credentialCount": "{count, plural, one {# credential} other {# credentials}}",
+    "noPreview": "No preview added yet",
+    "view": "View",
+    "previewAriaLabel": "Open preview of {title}",
+    "previewAlt": "Preview of the {title} certificate from {issuer}",
+    "lightboxLabel": "Certificate preview",
+    "close": "Close",
+    "fullSizeAlt": "Full size certificate"
   },
   "contact": {
     "pageHeading": "contact",

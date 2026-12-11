@@ -54,7 +54,24 @@
   "certificates": {
     "pageHeading": "sertifikat",
     "pageSubheading": "Sertifikasi dan pelatihan yang telah diselesaikan.",
-    "viewCertificate": "Lihat Sertifikat"
+    "filters": {
+      "all": "Semua",
+      "web": "Web",
+      "cloudData": "Cloud & data",
+      "programming": "Pemrograman",
+      "ai": "AI",
+      "other": "Lainnya"
+    },
+    "filterAriaLabel": "Filter sertifikat",
+    "undated": "tanpa tanggal",
+    "credentialCount": "{count, plural, one {# kredensial} other {# kredensial}}",
+    "noPreview": "Belum ada pratinjau",
+    "view": "Lihat",
+    "previewAriaLabel": "Buka pratinjau {title}",
+    "previewAlt": "Pratinjau sertifikat {title} dari {issuer}",
+    "lightboxLabel": "Pratinjau sertifikat",
+    "close": "Tutup",
+    "fullSizeAlt": "Sertifikat ukuran penuh"
   },
   "contact": {
     "pageHeading": "kontak",
