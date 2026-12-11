@@ -91,7 +91,7 @@ export default async function ContactPage() {
               })}
             </ul>
             <ScrollReveal className="c-cta">
-              <Button href="/img/resume.pdf" variant="solid">
+              <Button href="/img/resume.pdf" variant="solid" download>
                 <Download size={16} className="ic" />
                 {t("downloadResume")}
               </Button>
