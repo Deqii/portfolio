@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
 import { SKILL_GROUPS, type Skill } from "@/lib/data/skills";
 
@@ -38,11 +39,12 @@ function Track({
   );
 }
 
-export default function TechMarquee() {
+export default async function TechMarquee() {
+  const t = await getTranslations("home");
   return (
     <div className="home">
       <Container>
-        <section className="band" aria-label="Tech stack">
+        <section className="band" aria-label={t("techStackAria")}>
           <div className="mq">
             <Track skills={TRACKS[0]} />
             <Track skills={TRACKS[1]} className="r2" />
