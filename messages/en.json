@@ -8,7 +8,10 @@
     "primaryAria": "Primary",
     "downloadResumeAria": "Download resume",
     "toggleThemeAria": "Toggle dark mode",
-    "switchLangAria": "Switch language"
+    "switchLangAria": "Switch language",
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu",
+    "menuAria": "Menu"
   },
   "home": {
     "greeting": "hi, I'm tio. 👋",

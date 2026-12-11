@@ -8,7 +8,10 @@
     "primaryAria": "Utama",
     "downloadResumeAria": "Unduh resume",
     "toggleThemeAria": "Ubah mode gelap",
-    "switchLangAria": "Ganti bahasa"
+    "switchLangAria": "Ganti bahasa",
+    "openMenuAria": "Buka menu",
+    "closeMenuAria": "Tutup menu",
+    "menuAria": "Menu"
   },
   "home": {
     "greeting": "hai, saya tio. 👋",
