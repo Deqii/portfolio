@@ -35,7 +35,7 @@ function ProjectCard({
           <a
             className="open"
             href={project.liveUrl ?? "/projects"}
-            aria-label={`Open ${project.name}`}
+            aria-label={t("openAria", { name: project.name })}
             {...(project.liveUrl
               ? { target: "_blank", rel: "noreferrer" }
               : {})}
@@ -47,7 +47,7 @@ function ProjectCard({
             className="shot"
             style={{ width: tall ? "min(62%, 560px)" : "min(78%, 460px)" }}
             onClick={() => onOpenImage(project.image)}
-            aria-label={`Preview ${project.name}`}
+            aria-label={t("previewAria", { name: project.name })}
           >
             <div className="shot-bar" aria-hidden="true">
               <i />
@@ -58,7 +58,7 @@ function ProjectCard({
             <div className="shot-img">
               <Image
                 src={project.image}
-                alt={`${project.name} screenshot`}
+                alt={t("screenshotAlt", { name: project.name })}
                 fill
                 sizes="(max-width: 1000px) 80vw, 40vw"
                 style={{ objectFit: "cover", objectPosition: "top" }}
@@ -152,7 +152,7 @@ export default function FeaturedProjects() {
           <button
             type="button"
             onClick={() => setLightbox(null)}
-            aria-label="Close"
+            aria-label={t("closeLabel")}
             className="absolute top-6 right-6 text-white cursor-pointer hover:opacity-70 transition-opacity"
           >
             <X size={28} />
@@ -160,7 +160,7 @@ export default function FeaturedProjects() {
           <div className="relative w-full max-w-3xl h-[70vh]">
             <Image
               src={lightbox}
-              alt="Full size screenshot"
+              alt={t("fullSizeAlt")}
               fill
               sizes="(max-width: 768px) 100vw, 768px"
               className="object-contain"
