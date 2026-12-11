@@ -76,7 +76,16 @@
   "contact": {
     "pageHeading": "kontak",
     "pageSubheading": "Jangan ragu untuk menghubungi melalui saluran berikut.",
-    "downloadResume": "Unduh Resume"
+    "downloadResume": "Unduh Resume",
+    "sendEmail": "Kirim email",
+    "copyEmail": "Salin email",
+    "copied": "Tersalin!",
+    "copyAriaLabel": "Salin alamat email",
+    "basedIn": "Berdomisili di",
+    "availability": "Ketersediaan",
+    "openToWork": "Terbuka untuk kerja",
+    "availabilityNote": "Posisi penuh waktu, kerja remote, dan proyek freelance.",
+    "postcardAlt": "Postcard ilustrasi: gunung api saat senja di atas lampu kota, dengan perangko dan cap pos Bandung"
   },
   "footer": {
     "copyright": "© {year} tio.dev"

@@ -76,7 +76,16 @@
   "contact": {
     "pageHeading": "contact",
     "pageSubheading": "Feel free to reach out through any of the channels below.",
-    "downloadResume": "Download Resume"
+    "downloadResume": "Download Resume",
+    "sendEmail": "Send email",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "copyAriaLabel": "Copy email address",
+    "basedIn": "Based in",
+    "availability": "Availability",
+    "openToWork": "Open to work",
+    "availabilityNote": "Full-time roles, remote work and freelance projects.",
+    "postcardAlt": "Illustrated postcard: a volcano at sunset above city lights, with a stamp and a Bandung postmark"
   },
   "footer": {
     "copyright": "© {year} tio.dev"

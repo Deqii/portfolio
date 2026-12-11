@@ -28,3 +28,15 @@ export const CONTACT_LINKS: ContactLink[] = [
     icon: SiGithub,
   },
 ];
+
+export const CONTACT_EMAIL = "tioprayudha04@gmail.com";
+
+export interface ContactAside {
+  location: string;
+  timezone: string;
+}
+
+export const CONTACT_ASIDE: ContactAside = {
+  location: "Bandung, Indonesia",
+  timezone: "WIB (UTC+7)",
+};
