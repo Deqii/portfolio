@@ -43,5 +43,8 @@ next-env.d.ts
 # mockups
 /mockups
 
+# superpowers docs
+/docs/superpowers
+
 #opencode
 opencode.json
