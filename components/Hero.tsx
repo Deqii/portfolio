@@ -21,6 +21,12 @@ const socialIcons = {
   Email: Mail,
 } as const;
 
+const SOCIAL_KEY = {
+  Email: "email",
+  LinkedIn: "linkedin",
+  GitHub: "github",
+} as const;
+
 export default function Hero() {
   const t = useTranslations("home");
 
@@ -62,7 +68,9 @@ export default function Hero() {
                     <a
                       key={link.label}
                       href={link.href}
-                      aria-label={link.label}
+                      aria-label={t(
+                        `socials.${SOCIAL_KEY[link.label as keyof typeof SOCIAL_KEY] ?? "email"}`
+                      )}
                       className="icon-btn bd"
                       {...(isExternal
                         ? { target: "_blank", rel: "noreferrer" }
@@ -80,7 +88,7 @@ export default function Hero() {
             <div className="frame">
               <Image
                 src="/img/profile.png"
-                alt="Tio in a graduation sash, standing on a staircase outdoors"
+                alt={t("portraitAlt")}
                 fill
                 priority
                 sizes="(max-width: 899px) 200px, 300px"
