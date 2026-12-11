@@ -136,13 +136,13 @@ export default function ChatDock() {
           </div>
 
           <div className="msgs" aria-live="polite" ref={scrollRef}>
-            {typing ? <div className="msg bot">{t("typing")}</div> : null}
+            <div className="msg bot">{t("greeting")}</div>
             {messages.map((m, i) => (
               <div key={i} className={`msg ${m.role}`}>
                 {m.text}
               </div>
             ))}
-            <div className="msg bot">{t("greeting")}</div>
+            {typing ? <div className="msg bot">{t("typing")}</div> : null}
           </div>
 
           <div className="sugg">

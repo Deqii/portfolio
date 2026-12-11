@@ -780,7 +780,7 @@ body {
   min-height: 0;
   overflow-y: auto;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 10px;
   padding: 16px 16px 8px;
 }
