@@ -23,13 +23,20 @@ export interface ProjectTech {
 
 export type ProjectCategory = "fullstack" | "frontend" | "ml";
 
+export interface ProjectGalleryImage {
+  src: string;
+  alt: { en: string; id: string };
+}
+
 export interface Project {
   name: string;
+  slug: string;
   description: { en: string; id: string };
   summary: { en: string; id: string };
   category: ProjectCategory;
   tech: ProjectTech[];
   image: string;
+  gallery?: ProjectGalleryImage[];
   sourceUrl: string | null;
   liveUrl?: string;
   featured?: boolean;
@@ -39,6 +46,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     name: "Daily Tracker",
+    slug: "daily-tracker",
     description: {
       en: "Gamified habit tracker with daily quests across five stats, XP, ranks from E to S, streaks, and a rewards wallet. Data stays in localStorage with JSON import and export. The rules engine is framework-free TypeScript with unit tests.",
       id: "Pelacak kebiasaan bergaya game dengan quest harian untuk lima stat, XP, peringkat E sampai S, streak, dan dompet hadiah. Data tersimpan di localStorage dengan impor dan ekspor JSON. Rules engine ditulis sebagai TypeScript tanpa framework dan diuji dengan unit test.",
@@ -62,6 +70,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Job Application Tracker",
+    slug: "job-application-tracker",
     description: {
       en: "Full-stack job application tracker with JWT authentication, a status pipeline with an append-only history timeline, a response-rate dashboard, and server-side Excel export. Built as an npm workspaces monorepo.",
       id: "Aplikasi pelacak lamaran kerja full-stack dengan autentikasi JWT, pipeline status dengan riwayat append-only, dashboard response rate, dan ekspor Excel di sisi server. Dibangun sebagai monorepo npm workspaces.",
@@ -86,6 +95,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "PBI Belajar Bekerja",
+    slug: "pbi-belajar-bekerja",
     description: {
       en: "Collaborated with a 5 person team as Front-End Developer to build a web application using Laravel and Tailwind CSS, with MySQL for data and Docker for containerization. The team included a Digital Marketing specialist, two UI/UX Designers, and a Back-End Developer, working together from design through deployment.",
       id: "Berkolaborasi dengan tim beranggotakan 5 orang sebagai Front-End Developer untuk membangun aplikasi web menggunakan Laravel dan Tailwind CSS, dengan MySQL untuk data dan Docker untuk containerization. Tim terdiri dari satu spesialis Digital Marketing, dua UI/UX Designer, dan satu Back-End Developer, bekerja sama mulai dari desain hingga deployment.",
@@ -109,6 +119,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Project Himatif",
+    slug: "project-himatif",
     description: {
       en: "Landing page for a campus student organization (Himpunan Mahasiswa).",
       id: "Landing page untuk organisasi mahasiswa kampus (Himpunan Mahasiswa).",
@@ -129,6 +140,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "MelinjoScan",
+    slug: "melinjoscan",
     description: {
       en: "Melinjo seed ripeness classifier using Color Moment HSV and Random Forest, reaching 96.25% test accuracy. Undergraduate thesis project.",
       id: "Pengklasifikasi kematangan biji melinjo menggunakan Color Moment HSV dan Random Forest, mencapai akurasi uji 96.25%. Proyek skripsi sarjana.",
@@ -149,3 +161,7 @@ export const PROJECTS: Project[] = [
     featured: false,
   },
 ];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find((project) => project.slug === slug);
+}
