@@ -30,8 +30,21 @@ export default function ProjectGallery({
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const scrollY = window.scrollY;
+    const previousStyles = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      width: document.body.style.width,
+    };
     document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
     closeRef.current?.focus();
 
     const step = (amount: number) => {
@@ -84,13 +97,20 @@ export default function ProjectGallery({
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousStyles.overflow;
+      document.body.style.position = previousStyles.position;
+      document.body.style.top = previousStyles.top;
+      document.body.style.left = previousStyles.left;
+      document.body.style.right = previousStyles.right;
+      document.body.style.width = previousStyles.width;
+      window.scrollTo(0, scrollY);
       lastFocused.current?.focus?.();
     };
   }, [isOpen, total]);
 
   if (total === 0) return null;
 
+  const currentIndex = openIndex ?? 0;
   const activeImage = openIndex === null ? null : images[openIndex];
 
   return (
@@ -128,7 +148,6 @@ export default function ProjectGallery({
 
       {isOpen &&
         activeImage &&
-        typeof document !== "undefined" &&
         createPortal(
           <div
             role="dialog"
@@ -155,7 +174,7 @@ export default function ProjectGallery({
                 type="button"
                 onClick={() => setOpenIndex(null)}
                 aria-label={t("close")}
-                className="absolute right-0 top-0 z-10 cursor-pointer text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                className="absolute right-0 top-0 z-10 cursor-pointer p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 <X size={28} />
               </button>
@@ -164,7 +183,13 @@ export default function ProjectGallery({
                 <>
                   <button
                     type="button"
-                    onClick={() => setOpenIndex((openIndex! - 1 + total) % total)}
+                    onClick={() =>
+                      setOpenIndex((current) =>
+                        current === null
+                          ? current
+                          : (current - 1 + total) % total
+                      )
+                    }
                     aria-label={t("prev")}
                     className="absolute left-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
@@ -172,7 +197,11 @@ export default function ProjectGallery({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setOpenIndex((openIndex! + 1) % total)}
+                    onClick={() =>
+                      setOpenIndex((current) =>
+                        current === null ? current : (current + 1) % total
+                      )
+                    }
                     aria-label={t("next")}
                     className="absolute right-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
@@ -185,7 +214,7 @@ export default function ProjectGallery({
                 aria-live="polite"
                 className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2 text-sm text-white"
               >
-                {t("counter", { current: openIndex! + 1, total })}
+                {t("counter", { current: currentIndex + 1, total })}
               </p>
             </div>
           </div>,
