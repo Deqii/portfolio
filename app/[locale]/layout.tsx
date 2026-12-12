@@ -31,7 +31,10 @@ const geistMono = Geist_Mono({
   fallback: ["ui-monospace", "SF Mono", "Menlo", "monospace"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tio.dev";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Tio Prayuda",
   description: "Personal portfolio site",
 };

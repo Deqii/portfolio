@@ -68,7 +68,19 @@
     "openAria": "Open {name}",
     "previewAria": "Preview {name}",
     "screenshotAlt": "{name} screenshot",
-    "enlargeAria": "Enlarge {name}"
+    "enlargeAria": "Enlarge {name}",
+    "detail": {
+      "backToProjects": "Back to projects",
+      "galleryTitle": "Screenshots",
+      "galleryHint": "Click any screenshot to view it larger.",
+      "viewDetails": "View details",
+      "lightboxLabel": "Screenshot gallery",
+      "enlarge": "Enlarge {name}",
+      "prev": "Previous screenshot",
+      "next": "Next screenshot",
+      "counter": "{current} / {total}",
+      "close": "Close"
+    }
   },
   "certificates": {
     "pageHeading": "certificates",

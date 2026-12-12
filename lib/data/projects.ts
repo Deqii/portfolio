@@ -155,7 +155,23 @@ export const PROJECTS: Project[] = [
       { name: "Python", icon: SiPython },
       { name: "scikit-learn", icon: SiScikitlearn },
     ],
-    image: "/img/projects/melinjoscan/cover.webp",
+    image: "/img/projects/melinjoscan/cover.png",
+    gallery: [
+      {
+        src: "/img/projects/melinjoscan/cover.png",
+        alt: {
+          en: "MelinjoScan scan page with an uploaded seed photo and a ripe result at 94.2% confidence, plus the color guide and history panel",
+          id: "Halaman pindai MelinjoScan dengan foto biji yang diunggah dan hasil matang pada keyakinan 94,2%, beserta panduan warna dan panel riwayat",
+        },
+      },
+      {
+        src: "/img/projects/melinjoscan/about.png",
+        alt: {
+          en: "About page explaining melinjo seeds, the four ripeness levels and a comparison table",
+          id: "Halaman tentang yang menjelaskan biji melinjo, empat tingkat kematangan, dan tabel perbandingan",
+        },
+      },
+    ],
     sourceUrl: "https://github.com/Deqii/melinjoscan",
     liveUrl: "https://melinjoscan.streamlit.app/",
     featured: false,

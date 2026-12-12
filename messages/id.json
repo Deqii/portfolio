@@ -68,7 +68,19 @@
     "openAria": "Buka {name}",
     "previewAria": "Pratinjau {name}",
     "screenshotAlt": "Tangkapan layar {name}",
-    "enlargeAria": "Perbesar {name}"
+    "enlargeAria": "Perbesar {name}",
+    "detail": {
+      "backToProjects": "Kembali ke proyek",
+      "galleryTitle": "Tangkapan layar",
+      "galleryHint": "Klik tangkapan layar untuk melihat versi lebih besar.",
+      "viewDetails": "Lihat detail",
+      "lightboxLabel": "Galeri tangkapan layar",
+      "enlarge": "Perbesar {name}",
+      "prev": "Tangkapan layar sebelumnya",
+      "next": "Tangkapan layar berikutnya",
+      "counter": "{current} / {total}",
+      "close": "Tutup"
+    }
   },
   "certificates": {
     "pageHeading": "sertifikat",
