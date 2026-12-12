@@ -30,7 +30,6 @@ export default function ProjectGallery({
   useEffect(() => {
     if (!isOpen) return;
 
-    lastFocused.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
@@ -107,7 +106,10 @@ export default function ProjectGallery({
             <button
               type="button"
               className="pg-thumb group block w-full cursor-pointer rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              onClick={() => setOpenIndex(index)}
+              onClick={(event) => {
+                lastFocused.current = event.currentTarget;
+                setOpenIndex(index);
+              }}
               aria-label={t("enlarge", { name: image.alt[locale] })}
             >
               <span className="pg-thumb-frame relative block aspect-[16/10] overflow-hidden rounded-lg">
@@ -116,7 +118,7 @@ export default function ProjectGallery({
                   alt={image.alt[locale]}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </span>
             </button>
@@ -153,7 +155,7 @@ export default function ProjectGallery({
                 type="button"
                 onClick={() => setOpenIndex(null)}
                 aria-label={t("close")}
-                className="absolute right-0 top-0 z-10 cursor-pointer text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="absolute right-0 top-0 z-10 cursor-pointer text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 <X size={28} />
               </button>
@@ -164,7 +166,7 @@ export default function ProjectGallery({
                     type="button"
                     onClick={() => setOpenIndex((openIndex! - 1 + total) % total)}
                     aria-label={t("prev")}
-                    className="absolute left-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="absolute left-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
                     <ChevronLeft size={28} />
                   </button>
@@ -172,7 +174,7 @@ export default function ProjectGallery({
                     type="button"
                     onClick={() => setOpenIndex((openIndex! + 1) % total)}
                     aria-label={t("next")}
-                    className="absolute right-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="absolute right-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
                     <ChevronRight size={28} />
                   </button>
