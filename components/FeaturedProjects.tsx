@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Link2, X } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Container from "@/components/Container";
 import Button from "@/components/ui/Button";
 import TiltCard from "@/components/ui/TiltCard";
@@ -32,16 +33,13 @@ function ProjectCard({
           {project.badge && (
             <span className="badge">{project.badge[locale]}</span>
           )}
-          <a
+          <Link
             className="open"
-            href={project.liveUrl ?? "/projects"}
+            href={`/projects/${project.slug}`}
             aria-label={t("openAria", { name: project.name })}
-            {...(project.liveUrl
-              ? { target: "_blank", rel: "noreferrer" }
-              : {})}
           >
             <ArrowUpRight size={18} className="ic" />
-          </a>
+          </Link>
           <button
             type="button"
             className="shot"
@@ -68,7 +66,9 @@ function ProjectCard({
         </div>
 
         <div className="pj-body">
-          <h3>{project.name}</h3>
+          <h3>
+            <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+          </h3>
           <p className="desc">{project.description[locale]}</p>
           <div className="stack">
             {project.tech.map((tech) => {
@@ -82,6 +82,12 @@ function ProjectCard({
             })}
           </div>
           <div className="acts">
+            <Link
+              className="btn btn-line btn-sm"
+              href={`/projects/${project.slug}`}
+            >
+              {t("detail.viewDetails")}
+            </Link>
             {project.liveUrl && (
               <Button
                 href={project.liveUrl}

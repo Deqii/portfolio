@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Link2, X, LayoutGrid, List } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button";
 import TiltCard from "@/components/ui/TiltCard";
 import { PROJECTS, type Project, type ProjectCategory } from "@/lib/data/projects";
@@ -55,17 +56,13 @@ function ShowcaseCard({
         {project.badge && (
           <span className="badge">{localize(project.badge, locale)}</span>
         )}
-        {project.liveUrl && (
-          <a
-            className="open"
-            href={project.liveUrl}
-            aria-label={t("openAria", { name: project.name })}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <ArrowUpRight size={18} />
-          </a>
-        )}
+        <Link
+          className="open"
+          href={`/projects/${project.slug}`}
+          aria-label={t("openAria", { name: project.name })}
+        >
+          <ArrowUpRight size={18} />
+        </Link>
         <button
           type="button"
           className="shot"
@@ -92,7 +89,9 @@ function ShowcaseCard({
       </div>
 
       <div className="pj-body">
-        <h3>{project.name}</h3>
+        <h3>
+          <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+        </h3>
         <p className="desc">{localize(project.description, locale)}</p>
         <div className="stack">
           {project.tech.map((tech) => {
@@ -106,6 +105,12 @@ function ShowcaseCard({
           })}
         </div>
         <div className="acts">
+          <Link
+            className="btn btn-line btn-sm"
+            href={`/projects/${project.slug}`}
+          >
+            {t("detail.viewDetails")}
+          </Link>
           {project.liveUrl && (
             <Button href={project.liveUrl} variant="solid" size="sm" external>
               <Link2 size={16} className="ic" />
@@ -164,7 +169,9 @@ function IndexRow({
         </button>
 
         <div>
-          <h3 className="rt">{project.name}</h3>
+          <h3 className="rt">
+            <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+          </h3>
           <p className="row-meta">
             <b>{t(`filters.${project.category}`)}</b>
             <span>{localize(project.summary, locale)}</span>
@@ -188,6 +195,12 @@ function IndexRow({
         </div>
 
         <div className="row-acts">
+          <Link
+            className="btn btn-line btn-sm"
+            href={`/projects/${project.slug}`}
+          >
+            {t("detail.viewDetails")}
+          </Link>
           {project.liveUrl && (
             <Button href={project.liveUrl} variant="solid" size="sm" external>
               <Link2 size={16} className="ic" />
