@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight, Link2, X, LayoutGrid, List } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { useLocale, useTranslations } from "next-intl";
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button";
 import TiltCard from "@/components/ui/TiltCard";
@@ -132,17 +133,30 @@ function ShowcaseCard({
 function IndexRow({
   project,
   locale,
+  index,
   onPreview,
 }: {
   project: Project;
   locale: "en" | "id";
+  index: number;
   onPreview: (src: string) => void;
 }) {
   const t = useTranslations("projects");
+  const reduceMotion = useReducedMotion();
 
   return (
     <li className="row">
-      <div className="row-in">
+      <motion.div
+        className="row-in"
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.4,
+          ease: "easeOut",
+          delay: reduceMotion ? 0 : Math.min(index * 0.05, 0.25),
+        }}
+      >
         <button
           type="button"
           className="thumb"
@@ -214,7 +228,7 @@ function IndexRow({
             </Button>
           )}
         </div>
-      </div>
+      </motion.div>
     </li>
   );
 }
@@ -223,6 +237,7 @@ export default function ProjectsExplorer() {
   const projects = PROJECTS;
   const locale = useLocale() as "en" | "id";
   const t = useTranslations("projects");
+  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("all");
   const [layout, setLayout] = useState<Layout>("showcase");
   const [lightbox, setLightbox] = useState<string | null>(null);
@@ -301,36 +316,56 @@ export default function ProjectsExplorer() {
 
       <h2 className="sr">{t("indexTitle")}</h2>
 
-      {filtered.length === 0 ? (
-        <p className="empty">{t("emptyFilter")}</p>
-      ) : layout === "showcase" ? (
-        <ul className="bento">
-          {(() => {
-            const spans = showcaseSpans(filtered.length, filter === "all");
-            return filtered.map((project, i) => (
-              <li key={project.name} className={`cell ${spans[i] ?? "s5"}`}>
-                <ShowcaseCard
-                  project={project}
-                  locale={locale}
-                  wide={i === 0}
-                  onPreview={setLightbox}
-                />
-              </li>
-            ));
-          })()}
-        </ul>
-      ) : (
-        <ul className="index">
-          {filtered.map((project) => (
-            <IndexRow
-              key={project.name}
-              project={project}
-              locale={locale}
-              onPreview={setLightbox}
-            />
-          ))}
-        </ul>
-      )}
+      <motion.div
+        key={`${layout}-${filter}`}
+        className="results"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+      >
+        {filtered.length === 0 ? (
+          <p className="empty">{t("emptyFilter")}</p>
+        ) : layout === "showcase" ? (
+          <ul className="bento">
+            {(() => {
+              const spans = showcaseSpans(filtered.length, filter === "all");
+              return filtered.map((project, i) => (
+                <motion.li
+                  key={project.name}
+                  className={`cell ${spans[i] ?? "s5"}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.45,
+                    ease: "easeOut",
+                    delay: reduceMotion ? 0 : Math.min(i * 0.06, 0.3),
+                  }}
+                >
+                  <ShowcaseCard
+                    project={project}
+                    locale={locale}
+                    wide={i === 0}
+                    onPreview={setLightbox}
+                  />
+                </motion.li>
+              ));
+            })()}
+          </ul>
+        ) : (
+          <ul className="index">
+            {filtered.map((project, i) => (
+              <IndexRow
+                key={project.name}
+                project={project}
+                locale={locale}
+                index={i}
+                onPreview={setLightbox}
+              />
+            ))}
+          </ul>
+        )}
+      </motion.div>
 
       <div className="more">
         <p>

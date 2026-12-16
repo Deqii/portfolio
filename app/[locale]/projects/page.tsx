@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/Container";
 import HeadlineFX from "@/components/ui/HeadlineFX";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 import { PROJECTS } from "@/lib/data/projects";
 
@@ -27,7 +28,9 @@ export default async function ProjectsPage({
             />
             <sup aria-hidden="true">{PROJECTS.length}</sup>
           </div>
-          <p className="lede">{t("pageSubheading")}</p>
+          <ScrollReveal as="p" className="lede">
+            {t("pageSubheading")}
+          </ScrollReveal>
         </div>
         <ProjectsExplorer />
       </div>
