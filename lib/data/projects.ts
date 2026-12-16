@@ -64,6 +64,57 @@ export const PROJECTS: Project[] = [
       { name: "Playwright" },
     ],
     image: "/img/projects/daily-tracker/cover.webp",
+    gallery: [
+      {
+        src: "/img/projects/daily-tracker/cover.webp",
+        alt: {
+          en: "Daily Tracker cover showing the dashboard with stats, level and daily quests",
+          id: "Sampul Daily Tracker menampilkan dashboard dengan stat, level, dan quest harian",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/tasks.webp",
+        alt: {
+          en: "Tasks page listing daily quests with progress and completion controls",
+          id: "Halaman tugas yang menampilkan quest harian dengan progres dan kontrol penyelesaian",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/add-task.webp",
+        alt: {
+          en: "Add task dialog for creating a new daily quest",
+          id: "Dialog tambah tugas untuk membuat quest harian baru",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/rewards.webp",
+        alt: {
+          en: "Rewards wallet page showing available rewards and collected coins",
+          id: "Halaman dompet hadiah yang menampilkan hadiah tersedia dan koin yang terkumpul",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/add-reward.webp",
+        alt: {
+          en: "Add reward dialog for creating a new reward",
+          id: "Dialog tambah hadiah untuk membuat hadiah baru",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/history.webp",
+        alt: {
+          en: "History page showing past quest completions and XP gains",
+          id: "Halaman riwayat yang menampilkan penyelesaian quest dan perolehan XP sebelumnya",
+        },
+      },
+      {
+        src: "/img/projects/daily-tracker/settings.webp",
+        alt: {
+          en: "Settings page with data import, export and reset options",
+          id: "Halaman pengaturan dengan opsi impor, ekspor, dan reset data",
+        },
+      },
+    ],
     sourceUrl: "https://github.com/Deqii/daily-tracker",
     liveUrl: "https://dq-daily-tracker.vercel.app",
     featured: false,
@@ -155,17 +206,17 @@ export const PROJECTS: Project[] = [
       { name: "Python", icon: SiPython },
       { name: "scikit-learn", icon: SiScikitlearn },
     ],
-    image: "/img/projects/melinjoscan/cover.png",
+    image: "/img/projects/melinjoscan/cover.webp",
     gallery: [
       {
-        src: "/img/projects/melinjoscan/cover.png",
+        src: "/img/projects/melinjoscan/cover.webp",
         alt: {
           en: "MelinjoScan scan page with an uploaded seed photo and a ripe result at 94.2% confidence, plus the color guide and history panel",
           id: "Halaman pindai MelinjoScan dengan foto biji yang diunggah dan hasil matang pada keyakinan 94,2%, beserta panduan warna dan panel riwayat",
         },
       },
       {
-        src: "/img/projects/melinjoscan/about.png",
+        src: "/img/projects/melinjoscan/about.webp",
         alt: {
           en: "About page explaining melinjo seeds, the four ripeness levels and a comparison table",
           id: "Halaman tentang yang menjelaskan biji melinjo, empat tingkat kematangan, dan tabel perbandingan",

@@ -79,6 +79,8 @@
       "prev": "Tangkapan layar sebelumnya",
       "next": "Tangkapan layar berikutnya",
       "counter": "{current} / {total}",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
       "close": "Tutup"
     }
   },

@@ -79,6 +79,8 @@
       "prev": "Previous screenshot",
       "next": "Next screenshot",
       "counter": "{current} / {total}",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
       "close": "Close"
     }
   },

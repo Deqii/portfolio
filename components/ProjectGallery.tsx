@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -20,12 +21,88 @@ export default function ProjectGallery({
 }: ProjectGalleryProps) {
   const t = useTranslations("projects.detail");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
+  const dragState = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+  } | null>(null);
+  const movedRef = useRef(false);
 
   const isOpen = openIndex !== null;
   const total = images.length;
+  const isZoomed = zoom > 1;
+
+  const resetZoom = () => {
+    setZoom(1);
+    setOffset({ x: 0, y: 0 });
+    setDragging(false);
+    movedRef.current = false;
+  };
+
+  const clampOffset = (x: number, y: number) => {
+    const el = viewportRef.current;
+    if (!el) return { x, y };
+    const maxX = ((zoom - 1) * el.clientWidth) / 2;
+    const maxY = ((zoom - 1) * el.clientHeight) / 2;
+    return {
+      x: Math.max(-maxX, Math.min(maxX, x)),
+      y: Math.max(-maxY, Math.min(maxY, y)),
+    };
+  };
+
+  const toggleZoom = () => {
+    if (isZoomed) {
+      resetZoom();
+    } else {
+      setZoom(2.5);
+    }
+  };
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!isZoomed) return;
+    dragState.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: offset.x,
+      originY: offset.y,
+    };
+    movedRef.current = false;
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragState.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) movedRef.current = true;
+    setOffset(clampOffset(drag.originX + dx, drag.originY + dy));
+  };
+
+  const endDrag = () => {
+    if (!dragState.current) return;
+    dragState.current = null;
+    setDragging(false);
+  };
+
+  const handleImageClick = () => {
+    if (movedRef.current) {
+      movedRef.current = false;
+      return;
+    }
+    toggleZoom();
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -48,6 +125,10 @@ export default function ProjectGallery({
     closeRef.current?.focus();
 
     const step = (amount: number) => {
+      setZoom(1);
+      setOffset({ x: 0, y: 0 });
+      setDragging(false);
+      movedRef.current = false;
       setOpenIndex((current) =>
         current === null ? current : (current + amount + total) % total
       );
@@ -128,6 +209,7 @@ export default function ProjectGallery({
               className="pg-thumb group block w-full cursor-pointer rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               onClick={(event) => {
                 lastFocused.current = event.currentTarget;
+                resetZoom();
                 setOpenIndex(index);
               }}
               aria-label={t("enlarge", { name: image.alt[locale] })}
@@ -159,15 +241,43 @@ export default function ProjectGallery({
             <div
               ref={dialogRef}
               onClick={(event) => event.stopPropagation()}
-              className="relative flex h-[70vh] w-full max-w-4xl cursor-default flex-col items-center justify-center"
+              className="relative flex h-[70vh] w-full max-w-4xl cursor-default flex-col items-center justify-center overflow-hidden"
             >
-              <Image
-                src={activeImage.src}
-                alt={activeImage.alt[locale]}
-                fill
-                sizes="(max-width: 768px) 100vw, 1024px"
-                className="object-contain"
-              />
+              <div
+                ref={viewportRef}
+                role="button"
+                tabIndex={0}
+                aria-label={isZoomed ? t("zoomOut") : t("zoomIn")}
+                onClick={handleImageClick}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleZoom();
+                  }
+                }}
+                className="absolute inset-0 touch-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{
+                  cursor: isZoomed ? (dragging ? "grabbing" : "grab") : "zoom-in",
+                }}
+              >
+                <Image
+                  src={activeImage.src}
+                  alt={activeImage.alt[locale]}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1024px"
+                  draggable={false}
+                  className="object-contain"
+                  style={{
+                    transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
+                    transformOrigin: "center",
+                    transition: dragging ? "none" : "transform 200ms ease",
+                  }}
+                />
+              </div>
 
               <button
                 ref={closeRef}
@@ -183,13 +293,14 @@ export default function ProjectGallery({
                 <>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      resetZoom();
                       setOpenIndex((current) =>
                         current === null
                           ? current
                           : (current - 1 + total) % total
-                      )
-                    }
+                      );
+                    }}
                     aria-label={t("prev")}
                     className="absolute left-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
@@ -197,11 +308,12 @@ export default function ProjectGallery({
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      resetZoom();
                       setOpenIndex((current) =>
                         current === null ? current : (current + 1) % total
-                      )
-                    }
+                      );
+                    }}
                     aria-label={t("next")}
                     className="absolute right-0 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
