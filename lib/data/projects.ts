@@ -145,51 +145,6 @@ export const PROJECTS: Project[] = [
     badge: { en: "npm workspaces monorepo", id: "monorepo npm workspaces" },
   },
   {
-    name: "PBI Belajar Bekerja",
-    slug: "pbi-belajar-bekerja",
-    description: {
-      en: "Collaborated with a 5 person team as Front-End Developer to build a web application using Laravel and Tailwind CSS, with MySQL for data and Docker for containerization. The team included a Digital Marketing specialist, two UI/UX Designers, and a Back-End Developer, working together from design through deployment.",
-      id: "Berkolaborasi dengan tim beranggotakan 5 orang sebagai Front-End Developer untuk membangun aplikasi web menggunakan Laravel dan Tailwind CSS, dengan MySQL untuk data dan Docker untuk containerization. Tim terdiri dari satu spesialis Digital Marketing, dua UI/UX Designer, dan satu Back-End Developer, bekerja sama mulai dari desain hingga deployment.",
-    },
-    summary: {
-      en: "Web app for a project-based internship program.",
-      id: "Aplikasi web untuk program magang berbasis proyek.",
-    },
-    category: "fullstack",
-    tech: [
-      { name: "Laravel", icon: SiLaravel },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Docker", icon: SiDocker },
-      { name: "MySQL", icon: SiMysql },
-    ],
-    image: "/img/projects/pbi-belajar-bekerja/cover.webp",
-    sourceUrl: "https://github.com/Deqii/pbi-belajar-bekerja",
-    liveUrl: "https://belajar-bekerja.vercel.app/",
-    featured: true,
-    badge: { en: "Team of 5, Front-End role", id: "Tim 5 orang, peran Front-End" },
-  },
-  {
-    name: "Project Himatif",
-    slug: "project-himatif",
-    description: {
-      en: "Landing page for a campus student organization (Himpunan Mahasiswa).",
-      id: "Landing page untuk organisasi mahasiswa kampus (Himpunan Mahasiswa).",
-    },
-    summary: {
-      en: "Landing page for a campus student organization.",
-      id: "Landing page untuk organisasi mahasiswa kampus.",
-    },
-    category: "frontend",
-    tech: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-    image: "/img/projects/project-himatif/cover.webp",
-    sourceUrl: "https://github.com/Deqii/himatif-ypkp",
-    liveUrl: "https://himatif-ypkp.vercel.app/",
-    featured: false,
-  },
-  {
     name: "MelinjoScan",
     slug: "melinjoscan",
     description: {
@@ -225,6 +180,99 @@ export const PROJECTS: Project[] = [
     ],
     sourceUrl: "https://github.com/Deqii/melinjoscan",
     liveUrl: "https://melinjoscan.streamlit.app/",
+    featured: false,
+  },
+  {
+    name: "PBI Belajar Bekerja",
+    slug: "pbi-belajar-bekerja",
+    description: {
+      en: "Collaborated with a 5 person team as Front-End Developer to build a web application using Laravel and Tailwind CSS, with MySQL for data and Docker for containerization. The team included a Digital Marketing specialist, two UI/UX Designers, and a Back-End Developer, working together from design through deployment.",
+      id: "Berkolaborasi dengan tim beranggotakan 5 orang sebagai Front-End Developer untuk membangun aplikasi web menggunakan Laravel dan Tailwind CSS, dengan MySQL untuk data dan Docker untuk containerization. Tim terdiri dari satu spesialis Digital Marketing, dua UI/UX Designer, dan satu Back-End Developer, bekerja sama mulai dari desain hingga deployment.",
+    },
+    summary: {
+      en: "Web app for a project-based internship program.",
+      id: "Aplikasi web untuk program magang berbasis proyek.",
+    },
+    category: "fullstack",
+    tech: [
+      { name: "Laravel", icon: SiLaravel },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Docker", icon: SiDocker },
+      { name: "MySQL", icon: SiMysql },
+    ],
+    image: "/img/projects/pbi-belajar-bekerja/cover.webp",
+    sourceUrl: "https://github.com/Deqii/pbi-belajar-bekerja",
+    liveUrl: "https://belajar-bekerja.vercel.app/",
+    featured: true,
+    badge: {
+      en: "Team of 5, Front-End role",
+      id: "Tim 5 orang, peran Front-End",
+    },
+  },
+  {
+    name: "Makna Sholat",
+    slug: "makna-sholat",
+    description: {
+      en: "Reading site that explains the meaning of every sholat recitation, from iftitah to salam. Each step shows Arabic text, transliteration, translation, and a short explanation, with a practice mode that hides the latin and translation, adjustable Arabic size, and light, dark, and sepia themes.",
+      id: "Situs baca yang menjelaskan makna setiap bacaan sholat, dari iftitah sampai salam. Tiap langkah menampilkan teks Arab, latin, arti, dan makna singkat, dengan mode latihan yang menyembunyikan latin dan arti, ukuran teks Arab yang bisa diatur, serta tema terang, gelap, dan sepia.",
+    },
+    summary: {
+      en: "Meanings of sholat recitations, step by step.",
+      id: "Makna bacaan sholat, langkah demi langkah.",
+    },
+    category: "frontend",
+    tech: [
+      { name: "Svelte", icon: SiSvelte },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Vite", icon: SiVite },
+    ],
+    image: "/img/projects/makna/cover.webp",
+    gallery: [
+      {
+        src: "/img/projects/makna/cover.webp",
+        alt: {
+          en: "Makna Sholat landing page with the hero section, feature cards and a preview of the sholat steps",
+          id: "Halaman utama Makna Sholat dengan bagian hero, kartu fitur, dan pratinjau alur sholat",
+        },
+      },
+      {
+        src: "/img/projects/makna/bacaan-iftitah.webp",
+        alt: {
+          en: "Iftitah reading page with Arabic text, transliteration, translation, meaning and practice mode toggles",
+          id: "Halaman bacaan iftitah dengan teks Arab, latin, arti, makna, dan pengaturan mode latihan",
+        },
+      },
+      {
+        src: "/img/projects/makna/tentang.webp",
+        alt: {
+          en: "About page explaining the site purpose, sources and verification, and differences of opinion",
+          id: "Halaman tentang yang menjelaskan tujuan situs, sumber dan verifikasi, serta perbedaan pendapat",
+        },
+      },
+    ],
+    sourceUrl: "https://github.com/Deqii/makna",
+    liveUrl: "https://makna-seven.vercel.app/",
+    featured: false,
+  },
+  {
+    name: "Project Himatif",
+    slug: "project-himatif",
+    description: {
+      en: "Landing page for a campus student organization (Himpunan Mahasiswa).",
+      id: "Landing page untuk organisasi mahasiswa kampus (Himpunan Mahasiswa).",
+    },
+    summary: {
+      en: "Landing page for a campus student organization.",
+      id: "Landing page untuk organisasi mahasiswa kampus.",
+    },
+    category: "frontend",
+    tech: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
+    image: "/img/projects/project-himatif/cover.webp",
+    sourceUrl: "https://github.com/Deqii/himatif-ypkp",
+    liveUrl: "https://himatif-ypkp.vercel.app/",
     featured: false,
   },
 ];
