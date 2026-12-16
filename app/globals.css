@@ -2428,6 +2428,176 @@ body {
 }
 
 /* ============================================================
+   Project Detail — halaman /projects/[slug]
+   Scoped under .project-detail. Chrome halaman dan grid galeri
+   diatur di sini; styling lightbox memakai utility Tailwind dari
+   Task 4 (lihat components/ProjectGallery.tsx).
+   ============================================================ */
+.project-detail {
+  padding-block: clamp(24px, 5vw, 56px) clamp(64px, 9vw, 112px);
+  min-width: 0;
+}
+.project-detail .pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 500 14px var(--fb);
+  color: var(--fg2);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.project-detail .pd-back:hover {
+  color: var(--fg);
+}
+.project-detail .pd-back:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.project-detail .pd-head {
+  margin-top: clamp(12px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+.project-detail .pd-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg2);
+  font: 500 12.5px var(--fm);
+  letter-spacing: 0.01em;
+  color: var(--fg2);
+}
+.project-detail h1 {
+  max-width: 22ch;
+  font-family: var(--fd);
+  font-size: clamp(40px, 8vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.034em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.project-detail .pd-lede {
+  max-width: 60ch;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.6;
+  color: var(--fg2);
+}
+.project-detail .pd-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-detail .pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.project-detail .pd-cover {
+  width: 100%;
+  margin-top: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg2);
+  overflow: hidden;
+}
+.project-detail .pd-cover img {
+  object-position: top;
+}
+
+/* ---- Gallery grid ---- */
+.project-detail .project-gallery {
+  min-width: 0;
+  margin-top: clamp(40px, 7vw, 80px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+.project-detail .pg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: clamp(16px, 3vw, 24px);
+}
+.project-detail .pg-head h2 {
+  font-family: var(--fd);
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+.project-detail .pg-head p {
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fg3);
+}
+.project-detail .pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .project-detail .pg-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+.project-detail .pg-grid > li {
+  min-width: 0;
+}
+.project-detail .pg-thumb {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.project-detail .pg-thumb-frame {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2);
+  overflow: hidden;
+}
+.project-detail .pg-thumb-frame img {
+  object-fit: cover;
+  object-position: top;
+}
+.project-detail .pg-thumb:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .project-detail .pg-thumb:hover .pg-thumb-frame {
+    border-color: var(--line2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-detail .pd-back,
+  .project-detail .pg-thumb,
+  .project-detail .pg-thumb-frame img {
+    transition: none;
+  }
+}
+
+/* ============================================================
    Fase 7 — Halaman Contact (postcard, copy email)
    Scoped under .contact.
    ============================================================ */

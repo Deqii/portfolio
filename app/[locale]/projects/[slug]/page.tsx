@@ -32,7 +32,7 @@ export async function generateMetadata({
   const loc = locale as "en" | "id";
 
   return {
-    title: `${project.name} — Tio Prayuda`,
+    title: `${project.name} - Tio Prayuda`,
     description: project.summary[loc],
     openGraph: { images: [project.image] },
   };

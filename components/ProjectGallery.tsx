@@ -120,7 +120,7 @@ export default function ProjectGallery({
         <p>{t("galleryHint")}</p>
       </div>
 
-      <ul className="pg-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="pg-grid">
         {images.map((image, index) => (
           <li key={image.src}>
             <button
@@ -152,7 +152,7 @@ export default function ProjectGallery({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`${projectName} — ${t("lightboxLabel")}`}
+            aria-label={`${projectName} - ${t("lightboxLabel")}`}
             onClick={() => setOpenIndex(null)}
             className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/80 p-6"
           >
