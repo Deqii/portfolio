@@ -2429,12 +2429,11 @@ body {
 
 /* ============================================================
    Project Detail — halaman /projects/[slug]
-   Scoped under .project-detail. Galeri & lightbox memakai
-   utility Tailwind dari Task 4; di sini hanya chrome halaman
-   dan polish grid galeri.
+   Scoped under .project-detail. Chrome halaman dan grid galeri
+   diatur di sini; styling lightbox memakai utility Tailwind dari
+   Task 4 (lihat components/ProjectGallery.tsx).
    ============================================================ */
 .project-detail {
-  overflow-x: clip;
   padding-block: clamp(24px, 5vw, 56px) clamp(64px, 9vw, 112px);
   min-width: 0;
 }
@@ -2512,7 +2511,6 @@ body {
   overflow: hidden;
 }
 .project-detail .pd-cover img {
-  object-fit: cover;
   object-position: top;
 }
 
