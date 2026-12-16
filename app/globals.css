@@ -2427,6 +2427,23 @@ body {
   color: var(--fg3);
 }
 
+/* ---- Motion: card reveal + filter/layout transition ---- */
+.projects .results {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects .results,
+  .projects .cell,
+  .projects .row-in,
+  .projects .pj[data-tilt] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .projects .pj:hover .shot {
+    translate: -50% 0;
+  }
+}
+
 /* ============================================================
    Project Detail — halaman /projects/[slug]
    Scoped under .project-detail. Chrome halaman dan grid galeri
